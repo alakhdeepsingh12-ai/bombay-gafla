@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jignesh Patil Chats | BOMBAY GAFLA</title>
+  <link rel="stylesheet" href="ramesh.css" />
+</head>
+<body>
+  <a class="back-link" href="index.html">← Back to Main Interface</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="profile-top">
+        <div class="brand">BOMBAY GAFLA • Finance Club • CIS NMIMS</div>
+        <div class="identity">
+          <div class="avatar">JP</div>
+          <div>
+            <h1>Jignesh Patil</h1>
+            <p>Flat 204 • Age 30</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input class="search" id="searchInput" type="text" placeholder="Search chats..." />
+      </div>
+
+      <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="chat-header" id="chatHeader"></div>
+      <div class="messages" id="messages"></div>
+      <div class="composer">
+        <input type="text" placeholder="Message typing disabled for investigation mode" readonly />
+        <button type="button">Send</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const chats = [
+      {
+        id: 'kamla',
+        name: 'Kamla',
+        subtitle: 'Wife',
+        initials: 'K',
+        group: false,
+        unread: 3,
+        messages: [
+          {date:'10 Mar 2026'},
+          {from:'in', text:'Uth gaye kya ya phone haath mein leke phir so rahe?', time:'7:24 AM'},
+          {from:'out', text:'Uth gaya yaar 😭', time:'7:25 AM'},
+          {from:'in', text:'Aaj tuition ka payment karna mat bhoolna.', time:'7:26 AM'},
+          {from:'out', text:'Haan yaad hai.', time:'7:27 AM'},
+          {from:'in', text:'Lunch ghar pe ya bahar?', time:'10:42 AM'},
+          {from:'out', text:'Bahar hi ho jayega shayad.', time:'10:43 AM'},
+          {from:'in', text:'Phir oily mat khana.', time:'10:44 AM'},
+          {from:'out', text:'Tum sab wives ek hi script use karti ho kya?', time:'10:45 AM'},
+          {from:'in', text:'Because tum log ek hi type ke ho.', time:'10:46 AM'},
+          {from:'out', text:'Rude but fair.', time:'10:47 AM'},
+          {date:'11 Mar 2026'},
+          {from:'in', text:'Raat ko late mat aana, baccha wait karta hai.', time:'5:38 PM'},
+          {from:'out', text:'Aaj time pe aata hoon.', time:'5:39 PM'},
+          {from:'in', text:'Iss message ka screenshot le leti hoon.', time:'5:40 PM'},
+          {from:'out', text:'Sabko trust issues kyun hain mere saath 😭', time:'5:41 PM'},
+          {from:'in', text:'Past performance.', time:'5:42 PM'},
+          {from:'out', text:'Ouch.', time:'5:42 PM'},
+          {date:'12 Mar 2026'},
+          {from:'in', text:'Subah se phone busy kyun tha?', time:'8:52 AM'},
+          {from:'out', text:'Thoda kaam tha aur thode calls.', time:'8:53 AM'},
+          {from:'in', text:'Kis cheez ke calls?', time:'8:54 AM'},
+          {from:'out', text:'Random bhai log ke.', time:'8:55 AM'},
+          {from:'in', text:'Bhai log = problem log.', time:'8:56 AM'},
+          {from:'out', text:'Har baar nahi 😄', time:'8:57 AM'},
+          {from:'in', text:'Aaj market se bread aur fruit le aana.', time:'1:08 PM'},
+          {from:'out', text:'Done.', time:'1:09 PM'},
+          {from:'in', text:'Aur bacche ke crayons.', time:'1:09 PM'},
+          {from:'out', text:'Noted.', time:'1:10 PM'},
+          {date:'13 Mar 2026'},
+          {from:'in', text:'Sunday lunch mom ke ghar fix?', time:'9:36 AM'},
+          {from:'out', text:'Haan lag raha hai.', time:'9:37 AM'},
+          {from:'in', text:'Time pe niklenge is baar please.', time:'9:38 AM'},
+          {from:'out', text:'Main try karunga.', time:'9:39 AM'},
+          {from:'in', text:'Try word band karo.', time:'9:39 AM'},
+          {from:'out', text:'Okay madam.', time:'9:40 AM'}
+        ]
+      },
+      {
+        id: 'ramesh',
+        name: 'Ramesh Bhai',
+        subtitle: 'Brother',
+        initials: 'RP',
+        group: false,
+        unread: 0,
+        messages: [
+         {date:'26 Feb 2026'},
+          {from:'out', text:'Bhai fantasy team dekh meri 🔥', time:'10:11 AM'},
+          {from:'in', text:'Kaam kar pehle.', time:'10:12 AM'},
+          {from:'out', text:'Fun bhi important hai boss.', time:'10:13 AM'},
+          {from:'in', text:'Tere liye bas fun hi important hai.', time:'10:14 AM'},
+          {from:'out', text:'Attack kyun kar rahe subah subah 😭', time:'10:15 AM'},
+          {date:'1 Mar 2026'},
+          {from:'out', text:'Weekend ka plan?', time:'11:06 AM'},
+          {from:'in', text:'Birthday depending.', time:'11:08 AM'},
+          {from:'out', text:'Pub ya ghar pe?', time:'11:09 AM'},
+          {from:'in', text:'Family first, phir dekhte.', time:'11:10 AM'},
+          {from:'out', text:'Kirthi bhabhi mujhe already strict look de chuki 😅', time:'11:11 AM'},
+          {from:'in', text:'Sahi kiya.', time:'11:12 AM'},
+          {date:'5 Mar 2026'},
+          {from:'out', text:'Delivery kab rakhi hai?', time:'2:32 PM'},
+          {from:'in', text:'Bataya toh tha tere ko, Tera memory weak hai kya?', time:'2:33 PM'},
+          {from:'out', text:'Arre haan 12 ko.', time:'2:34 PM'},
+          {from:'in', text:'Final hokr phir update de dunga.', time:'2:34 PM'},
+          {date:'11 Mar 2026'},
+          {from:'out', text:'Bhai aaj late ho jayega. Wait mat karna.', time:'6:02 PM'},
+          {from:'in', text:'Kahan?', time:'6:05 PM'},
+          {from:'out', text:'Client ke saath nikal gaya hoon.', time:'6:06 PM'},
+          {from:'in', text:'Theek.', time:'6:07 PM'},
+          {from:'out', text:'Mom pooch rahi thi Sunday lunch ka.', time:'8:18 PM'},
+          {from:'in', text:'Confirm kar lenge tomorrow.', time:'8:20 PM'},
+          {from:'out', text:'Mukesh ko bolo excel bheje.', time:'8:21 PM'},
+          {from:'in', text:'Tu khud bol de.', time:'8:22 PM'},
+          {date:'12 Mar 2026'},
+          {from:'out', text:'Aaj traffic hell hai bhai.', time:'9:01 AM'},
+          {from:'in', text:'Mumbai mein shocking.', time:'9:03 AM'},
+          {from:'out', text:'Sarcasm bandh कर 🤣', time:'9:04 AM'},
+          {from:'in', text:'Nahi.', time:'9:04 AM'},
+          {from:'out', text:'Evening ko mil raha kya?', time:'1:14 PM'},
+          {from:'in', text:'Milna hi hai aaj toh party night hai.', time:'1:16 PM'},
+          {from:'out', text:'Party kiski?.', time:'1:17 PM'},
+          {from:'in', text:'Phir bhool gya kya jo kaam kiya hai uski pagal.', time:'1:18 PM'},
+          {from:'out', text:'Aree haan shit!', time:'3:10 PM'},
+          {from:'in', text:'Time se aajaio.', time:'3:12 PM'},
+          {from:'out', text:'Okay.', time:'3:13 PM'},
+          {date:'13 Mar 2026'},
+          {from:'out', text:'Bhai kal ka joke abhi bhi funny tha 😭', time:'9:50 AM'},
+          {from:'in', text:'Tera standard low hai.', time:'9:52 AM'},
+          {from:'out', text:'Acceptable.', time:'9:53 AM'},
+          {from:'in', text:'Uss se baat hui teri?', time:'10:00 AM'},
+          {from:'out', text:'Arre reply hi nahi kar rha.', time:'10:01 AM'},
+          {from:'in', text:'Theek. Mai dekhta hu', time:'10:02 AM'},
+          {date:'15 Mar 2026'},
+          {from:'out', text:'Bhai mujhe kuch gadbad lag rha hai?', time:'10:03 AM'},
+          {from:'in', text:'Tension matt le aaj papa ka birthday hai', time:'10:04 AM'},
+          {from:'out', text:'Haan chlo party par milte hein.', time:'10:05 AM'},
+          {from:'in', text:'haan.', time:'10:05 AM'},
+        ]
+      },
+      {
+        id: 'suresh',
+        name: 'Suresh Bhai',
+        subtitle: 'Brother',
+        initials: 'SP',
+        group: false,
+        unread: 0,
+        messages: [
+          {date:'2 Mar 2026'},
+          {from:'in', text:'Bhai weekend pe gaadi chahiye thodi der ke liye.', time:'10:18 AM'},
+          {from:'out', text:'Kyun?', time:'10:19 AM'},
+          {from:'in', text:'Date nahi hai relax. Friend ko pick karna hai.', time:'10:20 AM'},
+          {from:'out', text:'Tere explanation se trust aur kam hota hai.', time:'10:21 AM'},
+          {from:'in', text:'Har cheez pe cross examination kyun 😭', time:'10:22 AM'},
+          {from:'out', text:'Experience.', time:'10:23 AM'},
+          {date:'4 Mar 2026'},
+          {from:'in', text:'Waise mom pooch rahi thi Sunday lunch ka scene.', time:'1:06 PM'},
+          {from:'out', text:'Aa jaunga. Time pe aana tu.', time:'1:07 PM'},
+          {from:'in', text:'Main stylish late aata hoon.', time:'1:08 PM'},
+          {from:'out', text:'Stylish nahi, bas late.', time:'1:09 PM'},
+          {date:'9 Mar 2026'},
+          {from:'in', text:'Bhai tere paas blue blazer hai kya?', time:'11:26 AM'},
+          {from:'out', text:'Haan hai. Kyun?', time:'11:27 AM'},
+          {from:'in', text:'Ek event ke liye chahiye tha 2 ghante.', time:'11:28 AM'},
+          {from:'out', text:'Dry clean karke wapas.', time:'11:29 AM'},
+          {from:'in', text:'Itna bhi irresponsible nahi hoon.', time:'11:30 AM'},
+          {from:'out', text:'Debatable.', time:'11:31 AM'},
+          {date:'10 Mar 2026'},
+          {from:'in', text:'Birthday group mein venue options bheju?', time:'3:14 PM'},
+          {from:'out', text:'Bhej de. Aur dairy wali bakwas mat suggest karna.', time:'3:15 PM'},
+          {from:'in', text:'Ek baar galti hui thi bas 😭', time:'3:16 PM'},
+          {from:'out', text:'Ek hi kaafi thi sabke liye.', time:'3:17 PM'},
+          {date:'11 Mar 2026'},
+          {from:'in', text:'Bhai kal wali invoice tune dekhi?', time:'9:42 AM'},
+          {from:'out', text:'Abhi nahi.', time:'9:43 AM'},
+          {from:'in', text:'Mukesh bol raha amount weird lag raha.', time:'9:44 AM'},
+          {from:'out', text:'Usko har teesri cheez weird lagti hai.', time:'9:45 AM'},
+          {from:'in', text:'Fair.', time:'9:45 AM'},
+          {from:'in', text:'Tera bill kitna hai?.', time:'9:46 AM'},
+          {from:'out', text:'2 hi hai mera toh', time:'9:47 AM'},
+          {from:'in', text:'Chal sahi hai tera kon deepak hai?.', time:'9:48 AM'},
+          {from:'out', text:'Yeh sab chat par matt likha karo yaar.', time:'9:49 AM'},
+          {date:'12 Mar 2026'},
+          {from:'in', text:'Aaj tere area mein hoon. Coffee?', time:'12:18 PM'},
+          {from:'out', text:'Office mein hoon. Nahi ho payega.', time:'12:19 PM'},
+          {from:'in', text:'Tu aur tera office.', time:'12:20 PM'},
+          {from:'out', text:'Kisi ko to kaam karna padega family mein.', time:'12:21 PM'},
+          {from:'in', text:'Cheap shot.', time:'12:21 PM'},
+          {from:'out', text:'Accurate shot.', time:'12:22 PM'},
+          {from:'in', text:'Waise Sharma ko bol diya kya numbers clear likhne?', time:'2:41 PM'},
+          {from:'out', text:'Haan usko digits clear rakhne bol diya.', time:'2:42 PM'},
+          {from:'in', text:'Good, last time uska bill samajh hi nahi aaya tha.', time:'2:43 PM'},
+          {from:'out', text:'Exactly.', time:'2:44 PM'},
+          {from:'in', text:'Tera hogya sab?.', time:'2:48 PM'},
+          {from:'out', text:'Haan finaly.', time:'2:49 PM'},
+          {date:'13 Mar 2026'},
+          {from:'in', text:'Bhai kal sab sorted?', time:'10:02 AM'},
+          {from:'out', text:'Haan.', time:'10:03 AM'},
+          {from:'in', text:'Mom 1 baje tak bulaya hai.', time:'10:03 AM'},
+          {from:'out', text:'Theek. Mukesh ko bhi ping kar.', time:'10:04 AM'},
+          {from:'in', text:'Kar diya.', time:'10:05 AM'},
+          {from:'out', text:'Aur blazer yaad se wapas.', time:'10:06 AM'},
+          {from:'in', text:'Tu kabhi bhoolta nahi na kuch 😭', time:'10:07 AM'},
+          {from:'out', text:'Isi liye main 38 hoon aur tu 30 hoke bhi baccha hai.', time:'10:08 AM'}
+        ]
+      },
+      {
+        id: 'mukesh',
+        name: 'Mukesh Bhai',
+        subtitle: 'Brother',
+        initials: 'MP',
+        group: false,
+        unread: 1,
+        messages: [
+          {date:'25 Feb 2026'},
+          {from:'out', text:'Kal match ke liye aa raha kya?', time:'8:46 PM'},
+          {from:'in', text:'Depends bhai. Kaam hoga to nahi.', time:'8:47 PM'},
+          {from:'out', text:'Tu bhi kaam ka excuse maarne laga?', time:'8:48 PM'},
+          {from:'in', text:'Bada aadmi ban raha hoon धीरे धीरे 😎', time:'8:49 PM'},
+          {from:'out', text:'28 ka hoke bhi baccha hi lagta hai tu.', time:'8:50 PM'},
+          {from:'in', text:'Unnecessary attack.', time:'8:51 PM'},
+          {date:'1 Mar 2026'},
+          {from:'in', text:'Bhai printer ink le aaya.', time:'10:09 AM'},
+          {from:'out', text:'Good. Files bhi?', time:'10:10 AM'},
+          {from:'in', text:'Haan 5 blue.', time:'10:11 AM'},
+          {from:'out', text:'Perfect. Suresh bhai ko bhi bol dena.', time:'10:12 AM'},
+          {from:'in', text:'Bol diya.', time:'10:13 AM'},
+          {date:'10 Mar 2026'},
+          {from:'in', text:'Date final hui kya delivery ki?.', time:'10:09 AM'},
+          {from:'out', text:'Haan 12 hi rakhi hai.', time:'10:10 AM'},
+          {date:'11 Mar 2026'},
+          {from:'in', text:'Kal subah ek delivery aa sakti hai kya?', time:'7:39 PM'},
+          {from:'out', text:'Kis cheez ki?', time:'7:40 PM'},
+          {from:'in', text:'Bhai log ka random kaam hai, exact nahi pata.', time:'7:41 PM'},
+          {from:'out', text:'Suspiciously vague.', time:'7:42 PM'},
+          {from:'in', text:'Mujhe bhi utna hi pata hai 😭', time:'7:43 PM'},
+          {from:'out', text:'Theek hai, aaya to dekh lunga.', time:'7:44 PM'},
+          {date:'12 Mar 2026'},
+          {from:'in', text:'Sharma ka bill fir ajeeb handwriting mein tha.', time:'2:33 PM'},
+          {from:'out', text:'Usko bolo digits clear likhe. 2 aur 7 same lagta uske bill mein.', time:'2:34 PM'},
+          {from:'in', text:'Abbe yaar maine bola bhi tha isko', time:'2:35 PM'},
+          {from:'out', text:'Koi nhi samajh aagya usko', time:'2:36 PM'},
+          {from:'in', text:'Chlo kaam toh hogya.', time:'2:37 PM'},
+          {from:'out', text:'Haan saari deliveries ho hi gyi almost .', time:'2:38 PM'},
+          {from:'in', text:'Bhadiya hai raat mai milte hein phir.', time:'4:08 PM'},
+          {from:'out', text:'Okay.', time:'4:09 PM'},
+          {date:'13 Mar 2026'},
+          {from:'in', text:'Secretary fir parking pe lecture de raha.', time:'8:41 AM'},
+          {from:'out', text:'Politely reply kar warna aur lamba karega.', time:'8:42 AM'},
+          {from:'in', text:'Mujhse polite mushkil hai.', time:'8:43 AM'},
+          {from:'out', text:'Practice kar. Adult life ka part hai.', time:'8:44 AM'},
+          {from:'in', text:'30 ka tu bhi ho gaya, philosopher mat ban.', time:'8:45 AM'},
+          {from:'out', text:'At least 28 wale se 2 saal zyada wisdom hai.', time:'8:46 AM'}
+        ]
+      },
+      {
+        id: 'birthday-group',
+        name: 'Papa Ka Birthday 🎂',
+        subtitle: 'Family Group',
+        initials: 'PK',
+        group: true,
+        unread: 4,
+        messages: [
+          {date:'1 Mar 2026'},
+        {from:'in', sender:'Priya', text:'Hello everyone! Main Papa ka birthday plan kar rahi hoon 🎂 Please sab apni availability batao', time:'10:00 AM'},
+        {from:'in', sender:'Ramesh', text:'Haan Priya. Kaunsi date soch rahi ho?', time:'10:05 AM'},
+        {from:'in', sender:'Suresh', text:'15 March Sunday achha rahega', time:'10:07 AM'},
+        {from:'out', sender:'Jignesh', text:'15 ko main bhi free hoon 👍', time:'10:10 AM'},
+        {from:'in', sender:'Mukesh', text:'15 March set hai mere liye bhi', time:'10:12 AM'},
+        {from:'in', sender:'Kirthi', text:'15 ko haan. Time kya?', time:'10:15 AM'},
+        {from:'in', sender:'Priya', text:'7 PM evening. Venue - Shangri-La, Vashi. 45 log approximately', time:'10:18 AM'},
+        {from:'in', sender:'Payal', text:'Shangri La woh fancy place? Nice!', time:'10:20 AM'},
+        {from:'in', sender:'Sonam', text:'Oooh achi choice Priya! Papa ko pasand aayega', time:'10:22 AM'},
+        {from:'in', sender:'Kamla', text:'Kitna budget hai per head?', time:'10:25 AM'},
+        {from:'in', sender:'Priya', text:'1800-2000 per head. Family manage kar legi?', time:'10:28 AM'},
+        {from:'in', sender:'Ramesh', text:'Haan manage ho jayega. Confirm karo venue', time:'10:30 AM'},
+
+        {date:'8 Mar 2026'},
+        {from:'in', sender:'Priya', text:'Update: Venue confirmed! Shangri-La, 15 March, 7 PM. 45 seats booked', time:'3:00 PM'},
+        {from:'in', sender:'Suresh', text:'Great work Priya 👏', time:'3:05 PM'},
+        {from:'in', sender:'Priya', text:'Ab cake decide karna hai. Kaunsa flavor?', time:'3:08 PM'},
+        {from:'in', sender:'Kirthi', text:'Vegan please! Sabko dairy se problem hai', time:'3:10 PM'},
+        {from:'in', sender:'Payal', text:'Haan yaar, last time mithai thi toh sab ko pet dard hua', time:'3:12 PM'},
+        {from:'in', sender:'Sonam', text:'Milk bilkul nahi. Check karna ingredients', time:'3:14 PM'},
+        {from:'in', sender:'Ramesh', text:'Bhai log confirm karo - no dairy, no milk, nothing', time:'3:16 PM'},
+        {from:'out', sender:'Jignesh', text:'Koi bhi milk wali cheez mat lana seriously', time:'3:18 PM'},
+        {from:'in', sender:'Mukesh', text:'Lactose intolerant gang 😭', time:'3:20 PM'},
+        {from:'in', sender:'Priya', text:'Okay okay samajh gayi 😅 Vegan cake + dairy-free sweets. Done!', time:'3:22 PM'},
+        {from:'in', sender:'Kamla', text:'Thank you Priya 🙏', time:'3:25 PM'},
+
+        {date:'12 Mar 2026'},
+        {from:'in', sender:'Priya', text:'3 days to go! Reminder: Sunday 15 March 7 PM Shangri-La. Please come on time 🙏', time:'9:00 AM'},
+        {from:'in', sender:'Mukesh', text:'Ready! 👍', time:'9:05 AM'},
+        {from:'in', sender:'Ramesh', text:'👍', time:'9:07 AM'},
+
+        {date:'15 Mar 2026'},
+        {from:'in', sender:'Priya', text:'What a beautiful evening!! Papa was so happy 🥳🎉 Thank you all!', time:'11:30 PM'},
+        {from:'in', sender:'Payal', text:'Best party ever!! 🥳', time:'11:35 PM'},
+        {from:'in', sender:'Sonam', text:'And the vegan cake was actually delicious! 😄', time:'11:37 PM'},
+        {from:'in', sender:'Kirthi', text:'No stomach aches this time 😂', time:'11:40 PM'}
+      ]
+      },
+      {
+        id: 'deepak',
+        name: 'Pharma Deepak',
+        subtitle: 'Pharmacy',
+        initials: 'PD',
+        group: false,
+        unread: 0,
+        messages: [
+          {date:'11 Mar 2026'},
+          {from:'out', text:'Deepak bhai, kal basic medicine chahiye ho sakti.', time:'7:18 PM'},
+          {from:'in', text:'Bolo bhai, kya chahiye?', time:'7:19 PM'},
+          {from:'out', text:'Paracetamol rakhna side mein.', time:'7:20 PM'},
+          {from:'in', text:'Theek. Bill bhi sath hi bhijwa du?', time:'7:21 PM'},
+          {from:'out', text:'Haan.', time:'7:22 PM'},
+          {date:'12 Mar 2026'},
+          {from:'out', text:'Deepak bhai, 2 strips Paracetamol bhej dena aaj.', time:'8:17 AM'},
+          {from:'in', text:'Kaunsa brand?', time:'8:18 AM'},
+          {from:'out', text:'Koi bhi chalega. Seedha unke ghar pe.', time:'8:19 AM'},
+          {from:'in', text:'Okay.', time:'8:20 AM'},
+          {from:'out', text:'Subah nahi, 11 ke baad bhejna.', time:'8:21 AM'},
+          {from:'in', text:'Theek. 11:30 ke aas paas?', time:'8:22 AM'},
+          {from:'out', text:'Haan theek hai.', time:'8:23 AM'},
+          {from:'in', text:'Bill mein quantity digits mein likhu na? Pichli baar confusion hua tha.', time:'8:24 AM'},
+          {from:'out', text:'Haan digits clear rakhna. 2 aur 7 same lagta hai tere bill mein kabhi kabhi.', time:'8:25 AM'},
+          {from:'in', text:'Haha theek hai. Is baar 2 hi likhunga.', time:'8:26 AM'},
+          {from:'in', text:'Pohanch gaya.', time:'11:32 AM'},
+          {from:'in', text:'Ho gaya.', time:'11:38 AM'},
+          {from:'out', text:'Theek.', time:'11:39 AM'},
+          {date:'13 Mar 2026'},
+          {from:'in', text:'Kal sab mil gaya na bhai?', time:'7:46 AM'},
+          {from:'out', text:'Haan.', time:'7:47 AM'},
+          {from:'in', text:'Aaj kuch aur?', time:'7:47 AM'},
+          {from:'out', text:'Nahi. Aaj kuch nahi.', time:'7:48 AM'}
+        ]
+      },
+      {
+        id: 'cricket',
+        name: 'Kohli ke Sathi',
+        subtitle: 'Cricket Group',
+        initials: 'CG',
+        group: true,
+        unread: 6,
+        messages: [
+          {date:'8 March 2026'},
+          {from:'in', sender:'Aman', text:'Bhai tu 28 pe out hua aur attitude 100 ka tha 😭', time:'8:31 PM'},
+          {from:'out', sender:'Jignesh', text:'Pitch kharab thi.', time:'8:32 PM'},
+          {date:'10 Mar 2026'},
+          {from:'in', sender:'Aman', text:'Saturday turf pakka?', time:'8:32 PM'},
+          {from:'out', sender:'Jignesh', text:'Pakka bolke last moment cancel mat karna bas.', time:'8:33 PM'},
+          {from:'in', sender:'Harsh', text:'Tu hi sabse pehle cancel karta hai.', time:'8:34 PM'},
+          {from:'out', sender:'Jignesh', text:'Past mistakes bring up mat karo.', time:'8:35 PM'},
+          {from:'in', sender:'Neil', text:'Bat kaun la raha?', time:'8:36 PM'},
+          {from:'out', sender:'Jignesh', text:'Main launga if I wake up on time 😎', time:'8:37 PM'},
+          {date:'12 Mar 2026'},
+          {from:'in', sender:'Aman', text:'Score sheet kisne rakhi thi pichli baar?', time:'9:11 PM'},
+          {from:'out', sender:'Jignesh', text:'Maine, but handwriting meri khud ko samajh nahi aayi baad mein.', time:'9:12 PM'},
+          {from:'in', sender:'Harsh', text:'Toh bill aur score dono tu mat likha kar 😭', time:'9:13 PM'},
+          {from:'out', sender:'Jignesh', text:'Unfair but valid.', time:'9:14 PM'}
+        ]
+      },
+      {
+        id: 'teacher',
+        name: 'Tuition Teacher',
+        subtitle: 'Hometutor',
+        initials: 'TT',
+        group: false,
+        unread: 2,
+        messages: [
+          {date:'10 Mar 2026'},
+          {from:'in', text:'Sir, monthly fees pending hai is week ka.', time:'5:04 PM'},
+          {from:'out', text:'Haan ma’am, kal tak kar deta hoon.', time:'5:05 PM'},
+          {from:'in', text:'Also homework notebook bhejna please.', time:'5:06 PM'},
+          {from:'out', text:'Sure.', time:'5:07 PM'},
+          {date:'12 Mar 2026'},
+          {from:'in', text:'Today he was better in maths but distracted in reading.', time:'6:18 PM'},
+          {from:'out', text:'Got it. Ghar pe thoda extra practice karwaunga.', time:'6:19 PM'},
+          {from:'in', text:'Thank you.', time:'6:20 PM'},
+          {from:'out', text:'And fees done just now.', time:'6:21 PM'},
+          {from:'in', text:'Received.', time:'6:22 PM'}
+        ]
+      }
+    ];
+
+    function latestMessagePreview(messages) {
+      const last = [...messages].reverse().find(m => m.text);
+      return last ? last.text.replace(/<[^>]+>/g, '') : 'No messages';
+    }
+
+    function latestMessageTime(messages) {
+      const last = [...messages].reverse().find(m => m.time);
+      return last ? last.time : '';
+    }
+
+    function scrollToBottom(force = false) {
+      const messagesWrap = document.getElementById('messages');
+      const nearBottom =
+        messagesWrap.scrollHeight - messagesWrap.scrollTop - messagesWrap.clientHeight < 120;
+
+      if (force || nearBottom) {
+        requestAnimationFrame(() => {
+          messagesWrap.scrollTop = messagesWrap.scrollHeight;
+        });
+      }
+    }
+
+    const chatList = document.getElementById('chatList');
+    const chatHeader = document.getElementById('chatHeader');
+    const messagesWrap = document.getElementById('messages');
+    const searchInput = document.getElementById('searchInput');
+
+    function renderList(filter = '') {
+      const q = filter.trim().toLowerCase();
+      chatList.innerHTML = '';
+      chats
+        .filter(chat => chat.name.toLowerCase().includes(q) || chat.subtitle.toLowerCase().includes(q))
+        .forEach(chat => {
+          const realIndex = chats.findIndex(c => c.id === chat.id);
+          const item = document.createElement('div');
+          item.className = 'chat-item' + (chat.group ? ' group' : '') + (realIndex === currentIndex ? ' active' : '');
+          item.innerHTML = `
+            <div class="mini-avatar ${chat.group ? 'group-avatar' : ''}">${chat.initials}</div>
+            <div class="chat-main">
+              <h3>${chat.name}</h3>
+              <p>${latestMessagePreview(chat.messages)}</p>
+            </div>
+            <div class="chat-meta">
+              <div>${latestMessageTime(chat.messages)}</div>
+              ${chat.unread ? `<div class="badge">${chat.unread}</div>` : ''}
+            </div>
+          `;
+          item.addEventListener('click', () => {
+            currentIndex = realIndex;
+            renderList(searchInput.value);
+            renderChat(chats[currentIndex]);
+          });
+          chatList.appendChild(item);
+        });
+    }
+
+    function renderChat(chat) {
+      chatHeader.innerHTML = `
+        <div class="chat-user">
+          <div class="mini-avatar ${chat.group ? 'group-avatar' : ''}">${chat.initials}</div>
+          <div>
+            <h2>${chat.name}</h2>
+            <p>${chat.subtitle}</p>
+          </div>
+        </div>
+        <div class="header-actions">📎 🔍 ⋮</div>
+      `;
+
+      messagesWrap.innerHTML = '';
+
+      chat.messages.forEach(msg => {
+        if (msg.date) {
+          const sep = document.createElement('div');
+          sep.className = 'date-sep';
+          sep.textContent = msg.date;
+          messagesWrap.appendChild(sep);
+          return;
+        }
+
+        const bubble = document.createElement('div');
+        bubble.className = 'msg ' + msg.from;
+        bubble.innerHTML = `
+          ${msg.sender ? `<span class="sender">${msg.sender}</span>` : ''}
+          <div>${msg.text}</div>
+          <span class="time">${msg.time}</span>
+        `;
+        messagesWrap.appendChild(bubble);
+      });
+
+      scrollToBottom(true);
+    }
+
+    let currentIndex = chats.findIndex(c => c.id === 'kamla');
+    if (currentIndex < 0) currentIndex = 0;
+
+    searchInput.addEventListener('input', () => renderList(searchInput.value));
+
+    renderList();
+    renderChat(chats[currentIndex]);
+  </script>
+</body>
+</html>

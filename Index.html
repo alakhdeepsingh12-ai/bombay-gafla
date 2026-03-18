@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOMBAY GAFLA | Round 2 Interface</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Link this file with styles.css in the same folder -->
+  <div class="money-bg"></div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="tag">Finance Club • CIS NMIMS</div>
+        <h1>BOMBAY<br>GAFLA</h1>
+        <p class="sub">
+          Fraud management meets digital investigation. Participants must scan conversations,
+          connect hidden money trails, and uncover the 6-digit access code buried inside the Patil network.
+          Human beings do love hiding crimes inside family chats. Efficient, in a depressing sort of way.
+        </p>
+      </div>
+
+      <div class="brief-card">
+        <div>
+          <div class="brief-title">Round 2 Brief</div>
+          <h2>Messenger Intelligence Interface</h2>
+          <p>
+            Explore four active profiles, inspect their separate chat trails, and unlock the hidden fifth profile using the correct 6-digit code. The secret profile can reveal the final breakthrough in the laundering story.
+          </p>
+        </div>
+        <div class="chips">
+          <div class="chip">Case-based Investigation</div>
+          <div class="chip">Hidden Code Mechanic</div>
+          <div class="chip">Fraud & Whitewashing Theme</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="profiles-card">
+        <div class="section-title">
+          <h3>Active Profiles</h3>
+          <span>Click a profile to open its message list</span>
+        </div>
+
+        <div class="profiles">
+          <a class="profile-card" href="ramesh.html">
+            <div class="avatar">RP</div>
+            <div class="profile-info">
+              <h4>Ramesh Patil</h4>
+              <p>Construction links, land acquisition chatter, and suspicious transaction references.</p>
+              <div class="status">Active conversation trail</div>
+            </div>
+          </a>
+
+          <a class="profile-card" href="suresh.html">
+            <div class="avatar">SP</div>
+            <div class="profile-info">
+              <h4>Suresh Patil</h4>
+              <p>Banking interactions, shell routing hints, and coded payment discussions.</p>
+              <div class="status">Active conversation trail</div>
+            </div>
+          </a>
+
+          <a class="profile-card" href="jignesh.html">
+            <div class="avatar">JP</div>
+            <div class="profile-info">
+              <h4>Jignesh Patil</h4>
+              <p>Social circle, family pressure points, and the kind of mistakes fraudsters always make.</p>
+              <div class="status">Active conversation trail</div>
+            </div>
+          </a>
+
+          <a class="profile-card" href="mukesh.html">
+            <div class="avatar">MP</div>
+            <div class="profile-info">
+              <h4>Mukesh Patil</h4>
+              <p>Operational coordination, fake invoicing breadcrumbs, and backend logistics.</p>
+              <div class="status">Active conversation trail</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <aside class="unlock-card">
+        <div class="vault">
+          <div class="vault-top">
+            <div class="lock-icon">🔒</div>
+            <div>
+              <h4>Hidden Profile Access</h4>
+              <p>Enter the 6-digit code recovered from the chat evidence.</p>
+            </div>
+          </div>
+
+          <form class="code-form" id="unlockForm">
+            <input
+              id="codeInput"
+              class="code-input"
+              type="text"
+              maxlength="6"
+              inputmode="numeric"
+              placeholder="_ _ _ _ _ _"
+            />
+            <button class="btn" type="submit">Unlock Hidden Profile</button>
+          </form>
+
+          <div class="message-box" id="messageBox"></div>
+        </div>
+
+        <div class="locked-profile hidden" id="hiddenProfileCard">
+          <div class="locked-avatar">★</div>
+          <div class="locked-info">
+            <h4>Hidden Profile Unlocked</h4>
+            <p>Secret conversation access enabled. Proceed to the final suspect trail.</p>
+          </div>
+          <a class="open-link" href="hidden-profile.html">Open Profile</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="footer-note">Bombay Gafla • Finance Club • CIS NMIMS</div>
+  </div>
+
+  <script>
+  const unlockForm = document.getElementById("unlockForm");
+  const codeInput = document.getElementById("codeInput");
+  const messageBox = document.getElementById("messageBox");
+
+  codeInput.addEventListener("input", () => {
+    codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
+  });
+
+  unlockForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const entered = codeInput.value.trim();
+    messageBox.className = "message-box";
+
+    if (entered.length !== 6) {
+      messageBox.textContent = "Enter a valid 6-digit code.";
+      messageBox.classList.add("error");
+      return;
+    }
+
+    try {
+      const response = await fetch("/check-code", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code: entered })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        messageBox.textContent = "Access granted. Redirecting...";
+        messageBox.classList.add("success");
+
+        setTimeout(() => {
+          window.location.href = "/hidden-profile";
+        }, 700);
+      } else {
+        messageBox.textContent = "Incorrect code. Review the chats again.";
+        messageBox.classList.add("error");
+      }
+    } catch (err) {
+      console.error(err);
+      messageBox.textContent = "Server error. Try again.";
+      messageBox.classList.add("error");
+    }
+  });
+</script>
+</body>
+</html>
